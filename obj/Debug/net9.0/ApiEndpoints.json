@@ -1,0 +1,258 @@
+[
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "AddSwing",
+    "RelativePath": "Add-Swing",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "swingAmount",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.RewardsController",
+    "Method": "CreateFreeWithdrawMessage",
+    "RelativePath": "api/rewards/free-withdraw-message",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "MineSol.Backend.Dtos.CreateFreeRewardWithdrawRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "MineSol.Backend.Dtos.CreateFreeRewardWithdrawResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.RewardsController",
+    "Method": "WithdrawBroadcasted",
+    "RelativePath": "api/rewards/withdraw-broadcasted",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "MineSol.Backend.Dtos.MarkWithdrawBroadcastedRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.RewardsController",
+    "Method": "AddWithdrawSignature",
+    "RelativePath": "api/rewards/withdraw-signature",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "claimId",
+        "Type": "System.UInt64",
+        "IsRequired": false
+      },
+      {
+        "Name": "signature",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "CheckUser",
+    "RelativePath": "check-user",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "GetCommonData",
+    "RelativePath": "common-data",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "Index",
+    "RelativePath": "Index",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "Referral",
+    "RelativePath": "ref",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "referrer",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "referral",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "GetReferralRewards",
+    "RelativePath": "Referral-Rewards",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "Upgrade",
+    "RelativePath": "Upgrade",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "expectedSteps",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "expectedRoundId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "signature",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "UpgradeTool",
+    "RelativePath": "Upgrade-Tool",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "upgradeAmount",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "signature",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "GetUserData",
+    "RelativePath": "User-data",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[MineSol.Backend.WeatherForecast, MineSol.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

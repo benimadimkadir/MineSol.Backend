@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<Project>
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>C:\Users\Kadir\Desktop\MineSolBackend</_PublishTargetUrl>
+    <History>True|2026-04-21T09:28:22.3035242Z||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <DestinationConnectionStrings Include="DefaultConnectionPg">
+      <Value>Host=localhost%3bPort=5432%3bDatabase=MyDb%3bUsername=postgres%3bPassword=yourpassword</Value>
+    </DestinationConnectionStrings>
+  </ItemGroup>
+</Project>
