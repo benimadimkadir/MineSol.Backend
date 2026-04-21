@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MineSol.Backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d24cafa826d725cd5e03d061cf0941f9846a0ead")]
 [assembly: System.Reflection.AssemblyProductAttribute("MineSol.Backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MineSol.Backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
