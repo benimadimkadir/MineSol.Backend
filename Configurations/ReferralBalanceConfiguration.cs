@@ -27,9 +27,9 @@ namespace MineSol.Backend.Configurations
             builder.HasIndex(x => x.UserId)
                 .IsUnique();
 
-            builder.Property(x => x.RowVersion)
-                .IsRowVersion()
-                .IsConcurrencyToken();
+            builder.Property(x => x.Version)
+                .IsRowVersion();
+                
         }
     }
 }

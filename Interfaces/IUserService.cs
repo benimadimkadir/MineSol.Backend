@@ -16,6 +16,6 @@ namespace MineSol.Backend.Interfaces
         Task<UserDataDto> GetUserData(string publicKey, CancellationToken cancellationToken);
         //private Task<bool> SaveAndReturnTrue();
         Task<bool> NewReferral(string referrer, string referral);
-        Task<UserReferralRewards> GetReferralRewards(string publicKey);
+        Task<UserReferralRewards> GetReferralRewards(string publicKey,int page, int pageSize);
     }
 }

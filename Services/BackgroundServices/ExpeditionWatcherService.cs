@@ -124,14 +124,14 @@ namespace MineSol.Backend.Services.BackgroundServices
 
                 _logger.LogInformation("New expedition not detected yet. Rechecking in 30 seconds.");
                 _memoryCache.Set(CacheKeys.CurrentShiftPdaData, result.CurrentShiftPdaData);
-                await Task.Delay(TimeSpan.FromSeconds(30), stoppingToken);
+                await Task.Delay(TimeSpan.FromSeconds(60), stoppingToken);
             }
         }
 
         private static TimeSpan GetDelayUntilNextUtcMidnight()
         {
             //For testting
-            return TimeSpan.FromMinutes(5);
+            return TimeSpan.FromMinutes(1);
             //var now = DateTime.UtcNow;
             //var nextMidnight = now.Date.AddDays(1);
             //return nextMidnight - now;

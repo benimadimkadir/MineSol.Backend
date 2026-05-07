@@ -12,6 +12,6 @@
 
         public DateTime UpdatedAtUtc { get; set; }
         public long TotalReferral {  get; set; }
-        public byte[] RowVersion { get; set; } = default!;
+        public uint Version { get; set; }
     }
 }

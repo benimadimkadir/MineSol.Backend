@@ -76,6 +76,7 @@ namespace MineSol.Backend.Services
             var endedExpedition = await expeditionRepository.GetByFilter((x => x.ExpeditionNumber == expeditionNumber), true);
             var endedExpeditionPdaData = await _solanaGameReadService.GetPreviousRoundAccountAsync();
             //var endedExpeditionPdaData = await _cacheService.SetPreviousShiftPda();
+            _cacheService.SetPreviousShiftPda(endedExpeditionPdaData);
             endedExpedition.TotalTreasureLamports = (long)endedExpeditionPdaData.TotalCollectedLamports;
             endedExpedition.SharedRewardPoolLamports = (long)(endedExpeditionPdaData.TotalCollectedLamports * 0.4);
             endedExpedition.RandomnessRevealed = true;

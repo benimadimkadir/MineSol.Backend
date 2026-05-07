@@ -39,9 +39,9 @@ namespace MineSol.Backend.Configurations
             builder.Property(x => x.EndedAtUtc)
                 .IsRequired(false);
 
-            builder.Property(x => x.RowVersion)
-                .IsRowVersion()
-                .IsConcurrencyToken();
+            builder.Property(x => x.Version)
+                .IsRowVersion();
+                
 
             builder.HasMany(x => x.UserExpeditions)
                 .WithOne(x => x.Expedition)

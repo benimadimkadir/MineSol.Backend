@@ -116,7 +116,7 @@ namespace MineSol.Backend.Services.BackgroundServices
                                     {
                                         userExpedition.ToolUpgradeAmount = upgradeTool.UpgradeAmount;
                                         userInfo.ToolUpgradeAmount = upgradeTool.UpgradeAmount;
-                                        userInfo.TotalFreeMined += upgradeTool.SwingAmount;
+                                        userInfo.Swings += upgradeTool.SwingAmount;
                                         userExpedition.SwingCount += upgradeTool.SwingAmount;
 
                                         
@@ -135,8 +135,12 @@ namespace MineSol.Backend.Services.BackgroundServices
 
                                 //withdrawRepository.Update(withdraw, withdraw);
                                 //userRepository.Update(user, user);
+                                //                                await uow.ExecuteSqlInterpolatedAsync(
+                                //$"UPDATE Expeditions SET TotalSwings = TotalSwings + {upgradeTool.SwingAmount} WHERE Id = {userExpedition.ExpeditionId}");
                                 await uow.ExecuteSqlInterpolatedAsync(
-$"UPDATE Expeditions SET TotalSwings = TotalSwings + {upgradeTool.SwingAmount} WHERE Id = {userExpedition.ExpeditionId}");
+                                    $@"UPDATE ""Expeditions""
+                                    SET ""TotalSwings"" = ""TotalSwings"" + {upgradeTool.SwingAmount}
+                                    WHERE ""Id"" = {userExpedition.ExpeditionId}");
                                 await _referralService.ProcessReferralRewardAsync(userInfo.PublicKey, upgradeTool.UpgradeAmount, upgradeTool.TransactionSignature);
 
                                 await uow.SaveChangesAsync();

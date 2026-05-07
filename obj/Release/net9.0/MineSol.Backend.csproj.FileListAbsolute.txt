@@ -171,3 +171,4 @@ C:\Users\Kadir\source\repos\MineSol.Backend\MineSol.Backend\bin\Release\net9.0\N
 C:\Users\Kadir\source\repos\MineSol.Backend\MineSol.Backend\bin\Release\net9.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
 C:\Users\Kadir\source\repos\MineSol.Backend\MineSol.Backend\bin\Release\net9.0\Solnet.Programs.dll
 C:\Users\Kadir\source\repos\MineSol.Backend\MineSol.Backend\bin\Release\net9.0\Solnet.Rpc.dll
+C:\Users\Kadir\source\repos\MineSol.Backend\MineSol.Backend\obj\Release\net9.0\MineSol.Backend.sourcelink.json

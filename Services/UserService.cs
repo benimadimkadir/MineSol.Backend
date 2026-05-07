@@ -160,7 +160,7 @@ namespace MineSol.Backend.Services
                 await SaveAndReturnTrue();
             }
 
-            var lastSwingTime = userInfo.LastSwingTime ?? DateTime.UtcNow;
+            var lastSwingTime = userInfo.LastSwingTime ?? DateTime.UtcNow.AddSeconds(-10);
             var now = DateTime.UtcNow;
             var elapsedSeconds = (now - lastSwingTime).TotalSeconds;
             var maxAllowedSwings = (int)(elapsedSeconds * double.Parse(swingsPerSecond));
@@ -218,8 +218,12 @@ namespace MineSol.Backend.Services
             //else
             //{
             //expedition.TotalSwings += swingAmount;
+            //await _uow.ExecuteSqlInterpolatedAsync(
+            // $"UPDATE Expeditions SET TotalSwings = TotalSwings + {swingAmount} WHERE Id = {currentExpeditionId}");
             await _uow.ExecuteSqlInterpolatedAsync(
-             $"UPDATE Expeditions SET TotalSwings = TotalSwings + {swingAmount} WHERE Id = {currentExpeditionId}");
+                $@"UPDATE ""Expeditions""
+                   SET ""TotalSwings"" = ""TotalSwings"" + {swingAmount}
+                   WHERE ""Id"" = {currentExpeditionId}");
             //}
 
 
@@ -578,7 +582,7 @@ namespace MineSol.Backend.Services
 
             return true;
         }
-        public async Task<UserReferralRewards> GetReferralRewards(string publicKey)
+        public async Task<UserReferralRewards> GetReferralRewards(string publicKey,int page,int pageSize)
         {
             if (publicKey == null)
                 return new UserReferralRewards();
@@ -591,11 +595,19 @@ namespace MineSol.Backend.Services
             }
 
             //var referralRewardsList = await referralRewardEventRepository.GetAllByFilter(x => x.ReferrerUserId == appUser.Id);
-            var referralRewardsList = await referralRewardEventRepository
-                .GetQuery()
-                .Where(x => x.ReferrerUserId == appUser.Id)
-                .Include(x => x.ReferredUser)
-                .ToListAsync();
+            //var referralRewardsList = await referralRewardEventRepository
+            //    .GetQuery()
+            //    .Where(x => x.ReferrerUserId == appUser.Id)
+            //    .Include(x => x.ReferredUser)
+            //    .ToListAsync();
+            var referralRewardsListPaged = await referralRewardEventRepository.GetPaged(
+                pageNumber: page,
+                pageSize: pageSize,
+                filter: x => x.ReferrerUserId == appUser.Id,
+                orderBy: q => q.OrderByDescending(x => x.Id),
+                include: q => q.Include(x => x.ReferredUser)
+            );
+            var referralRewardsList = referralRewardsListPaged.Items;
             List<UserReferralHistory> userReferralHistoryList = new List<UserReferralHistory>();
             if (referralRewardsList != null)
             {
@@ -615,7 +627,7 @@ namespace MineSol.Backend.Services
             var referralBalance = await referralBalanceRepository.GetByFilter(x=>x.UserId==appUser.Id);
             if (referralBalance == null)
                 return new UserReferralRewards();
-            UserReferralRewards newUserReferralRewards = new() { userReferralHistories = userReferralHistoryList, TotalMined = referralBalance.ConfirmedAmount, TotalReferrals = referralBalance.TotalReferral };
+            UserReferralRewards newUserReferralRewards = new() { UserReferralHistories = userReferralHistoryList, TotalMined = referralBalance.ConfirmedAmount, TotalReferrals = referralBalance.TotalReferral, PageNumber= referralRewardsListPaged.PageNumber, PageSize= referralRewardsListPaged.PageSize, TotalCount= referralRewardsListPaged.TotalCount };
             return newUserReferralRewards;
         }
     }

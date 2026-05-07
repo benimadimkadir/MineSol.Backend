@@ -6,7 +6,8 @@ using MineSol.Backend.Services;
 namespace MineSol.Backend.Controllers
 {
     [ApiController]
-    public class UserController : Controller
+    [Route("api")]
+    public class UserController : ControllerBase
     {
         private readonly ISolanaRpcService _solanaRpcService;
         private readonly ISolanaGameReadService _solanaGameReadService;
@@ -24,12 +25,12 @@ namespace MineSol.Backend.Controllers
             _referralService = referralService;
             _solPriceCacheService = solPriceCacheService;
         }
-        [HttpGet("/Index")]
-        public IActionResult Index()
-        {
-            return View();
-        }
-        [HttpGet("/common-data")]
+        //[HttpGet("/Index")]
+        //public IActionResult Index()
+        //{
+        //    return View();
+        //}
+        [HttpGet("common-data")]
         public IActionResult GetCommonData(CancellationToken cancellationToken)
         {
             //var currentRoundTask = _solanaGameReadService.GetCurrentRoundAccountAsync(cancellationToken);
@@ -49,7 +50,7 @@ namespace MineSol.Backend.Controllers
             var result= new GeneralModel {TotalTreasury= currentShiftData.TotalCollectedLamports, Expadition=expadition,SolUsdcPrice=solPrice};
             return Ok(result);
         }
-        [HttpGet("/User-data")]
+        [HttpGet("User-data")]
         public async Task<IActionResult> GetUserData(string publicKey, CancellationToken cancellationToken)
         {
             //var checkUser = await _userService.CheckUser(publicKey);
@@ -59,7 +60,7 @@ namespace MineSol.Backend.Controllers
             
             return Ok(userData);
         }
-        [HttpPost("/Add-Swing")]
+        [HttpPost("Add-Swing")]
         public async Task<IActionResult> AddSwing(string publicKey, int swingAmount)
         {
             var result = await _userService.AddSwing(publicKey,swingAmount);
@@ -68,7 +69,7 @@ namespace MineSol.Backend.Controllers
             }
             return BadRequest();
         }
-        [HttpPost("/Upgrade-Tool")]
+        [HttpPost("Upgrade-Tool")]
         public async Task<IActionResult> UpgradeTool(string publicKey, int upgradeAmount, string signature)
         {
             var result = await _userService.UpgradeTool(publicKey,upgradeAmount,signature);
@@ -78,7 +79,7 @@ namespace MineSol.Backend.Controllers
             }
             return Ok();
         }
-        [HttpPost("/ref")]
+        [HttpPost("ref")]
         public async Task<IActionResult> Referral(string referrer, string referral)
         {
             var result =await _referralService.NewReferral(referrer,referral);
@@ -88,12 +89,12 @@ namespace MineSol.Backend.Controllers
             }
             return Ok();
         }
-        [HttpPost("/check-user")]
+        [HttpPost("check-user")]
         public async Task<IActionResult> CheckUser(string publicKey) {
             var result = await _userService.CheckUser(publicKey);
             return Ok();
         }
-        [HttpGet("/Upgrade")]
+        [HttpGet("Upgrade")]
         public async Task<IActionResult> Upgrade(string publicKey, int expectedSteps,int expectedRoundId,string signature)
         {
             //await _userService.VerifyBuyByUserEntryStateAsync(publicKey,expectedSteps,expectedRoundId);
@@ -101,9 +102,9 @@ namespace MineSol.Backend.Controllers
             return Ok();
         }
         [HttpGet("Referral-Rewards")]
-        public async Task<IActionResult> GetReferralRewards(string publicKey)
+        public async Task<IActionResult> GetReferralRewards(string publicKey,int page,int pageSize=5)
         {
-            var referralRewardsList = await _userService.GetReferralRewards(publicKey);
+            var referralRewardsList = await _userService.GetReferralRewards(publicKey,page,pageSize);
             return Ok(referralRewardsList);
         }
 

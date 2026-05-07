@@ -33,9 +33,9 @@ namespace MineSol.Backend.Configurations
             builder.Property(x => x.LastSwingTime)
                 .IsRequired(false);
 
-            builder.Property(x => x.RowVersion)
-                .IsRowVersion()
-                .IsConcurrencyToken();
+            builder.Property(x => x.Version)
+                .IsRowVersion();
+                //.IsConcurrencyToken();
 
             builder.HasIndex(x => x.PublicKey)
                 .IsUnique();

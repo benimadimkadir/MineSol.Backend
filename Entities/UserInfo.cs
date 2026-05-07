@@ -9,7 +9,7 @@
         public int ToolUpgradeAmount { get; set; } = 0;
         public DateTimeOffset? LastSwingTime { get; set; }
         public ulong LastClaimId { get; set; } =(ulong)0;
-        public byte[] RowVersion { get; set; } = default!;
+        public uint Version { get; set; }
         public ICollection<Withdraw> Withdraws { get; set; } = new List<Withdraw>();
         public ICollection<UserExpedition> UserExpeditions { get; set; } = new List<UserExpedition>();
         public ICollection<UpgradeTool>? UpgradeTools { get; set; }

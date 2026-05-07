@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MineSol.Backend.Context;
+using MineSol.Backend.Dtos;
 using MineSol.Backend.Entities;
 using System.Linq.Expressions;
 
@@ -60,6 +61,49 @@ namespace MineSol.Backend.Repositories
             }
 
             return await query.ToListAsync();
+        }
+        public async Task<PagedResult<T>> GetPaged(
+int pageNumber,
+int pageSize,
+Expression<Func<T, bool>>? filter = null,
+Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
+Func<IQueryable<T>, IQueryable<T>>? include = null,
+bool asNoTracking = false)
+        {
+            if (pageNumber < 1)
+                pageNumber = 1;
+
+            if (pageSize < 1)
+                pageSize = 10;
+
+            IQueryable<T> query = _context.Set<T>();
+
+            if (filter != null)
+                query = query.Where(filter);
+
+            int totalCount = await query.CountAsync();
+
+            if (include != null)
+                query = include(query);
+
+            if (orderBy != null)
+                query = orderBy(query);
+
+            if (!asNoTracking)
+                query = query.AsNoTracking();
+
+            List<T> items = await query
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return new PagedResult<T>
+            {
+                Items = items,
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
     }
 }

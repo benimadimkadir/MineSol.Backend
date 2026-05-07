@@ -2,7 +2,7 @@
   {
     "ContainingType": "MineSol.Backend.Controllers.UserController",
     "Method": "AddSwing",
-    "RelativePath": "Add-Swing",
+    "RelativePath": "api/Add-Swing",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -14,6 +14,79 @@
       },
       {
         "Name": "swingAmount",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "CheckUser",
+    "RelativePath": "api/check-user",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "GetCommonData",
+    "RelativePath": "api/common-data",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "Referral",
+    "RelativePath": "api/ref",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "referrer",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "referral",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "MineSol.Backend.Controllers.UserController",
+    "Method": "GetReferralRewards",
+    "RelativePath": "api/Referral-Rewards",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "publicKey",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
         "Type": "System.Int32",
         "IsRequired": false
       }
@@ -90,81 +163,8 @@
   },
   {
     "ContainingType": "MineSol.Backend.Controllers.UserController",
-    "Method": "CheckUser",
-    "RelativePath": "check-user",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "publicKey",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "MineSol.Backend.Controllers.UserController",
-    "Method": "GetCommonData",
-    "RelativePath": "common-data",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "MineSol.Backend.Controllers.UserController",
-    "Method": "Index",
-    "RelativePath": "Index",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "MineSol.Backend.Controllers.UserController",
-    "Method": "Referral",
-    "RelativePath": "ref",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "referrer",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "referral",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "MineSol.Backend.Controllers.UserController",
-    "Method": "GetReferralRewards",
-    "RelativePath": "Referral-Rewards",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "publicKey",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "MineSol.Backend.Controllers.UserController",
     "Method": "Upgrade",
-    "RelativePath": "Upgrade",
+    "RelativePath": "api/Upgrade",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -195,7 +195,7 @@
   {
     "ContainingType": "MineSol.Backend.Controllers.UserController",
     "Method": "UpgradeTool",
-    "RelativePath": "Upgrade-Tool",
+    "RelativePath": "api/Upgrade-Tool",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -221,7 +221,7 @@
   {
     "ContainingType": "MineSol.Backend.Controllers.UserController",
     "Method": "GetUserData",
-    "RelativePath": "User-data",
+    "RelativePath": "api/User-data",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -233,26 +233,5 @@
       }
     ],
     "ReturnTypes": []
-  },
-  {
-    "ContainingType": "MineSol.Backend.Controllers.WeatherForecastController",
-    "Method": "Get",
-    "RelativePath": "WeatherForecast",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[MineSol.Backend.WeatherForecast, MineSol.Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ],
-    "EndpointName": "GetWeatherForecast"
   }
 ]

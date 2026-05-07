@@ -125,6 +125,7 @@ namespace MineSol.Backend.Services
             //    true);
 
              var upgradeCostLamport = _configuration["Solana:UpgradeCostLamport"];
+            var referralBonusPercentage = _configuration["Solana:ReferralBonusPercentage"];
             var referrerUser = await appUserRepository.GetByFilter(x => x.Id == userAppUser.ReferredByUserId.Value);
             var referrerUserInfo = await userInfoRepository.GetByFilter(x=>x.PublicKey == referrerUser.PublicKey,true);
 
@@ -134,7 +135,7 @@ namespace MineSol.Backend.Services
                 ReferredUserId = userAppUser.Id,
                 ReferrerUserId = userAppUser.ReferredByUserId.Value,
                 TriggerAmount =(ulong)(upgradeAmount * int.Parse(upgradeCostLamport)),
-                RewardAmount = (ulong)(upgradeAmount * int.Parse(upgradeCostLamport) / 100),
+                RewardAmount = (ulong)(upgradeAmount * int.Parse(upgradeCostLamport)* int.Parse(referralBonusPercentage) / 100),
                 CreatedAtUtc = DateTime.UtcNow,
                 SourceReference = signature,
                 Status = Enums.Referrals.ReferralRewardStatus.Paid,
@@ -150,14 +151,14 @@ namespace MineSol.Backend.Services
                 ReferralBalance newReferralBalance = new()
                 {
                     UserId = referrerUserId,
-                    ConfirmedAmount = (ulong)(upgradeAmount * int.Parse(upgradeCostLamport) / 100),
+                    ConfirmedAmount = (ulong)(upgradeAmount * int.Parse(upgradeCostLamport) * int.Parse(referralBonusPercentage) / 100),
                     TotalReferral = 1,
                 };
                 await referralBalanceRepository.Create(newReferralBalance);
             }
             else
             {
-                referralBalance.ConfirmedAmount += (ulong)(upgradeAmount * int.Parse(upgradeCostLamport) / 100);
+                referralBalance.ConfirmedAmount += (ulong)(upgradeAmount * int.Parse(upgradeCostLamport) * int.Parse(referralBonusPercentage) / 100);
             }
 
 
